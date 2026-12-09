@@ -3,7 +3,7 @@
 For each scenario: pathogen-type model, confounding (gamma, gamma_c), pathogen-growth multiplier m, and, averaged over
 the ten factual draws used in the benchmark, the share treated within 48 h, 48-h and 30-day mortality, the class
 shares among starters, and the true gain of forced_s0_A (start everyone at t0
-with class A). Prints a Markdown table.
+with class A). Prints a Markdown table (TeX math in $...$, which pandoc turns into Word equations).
 """
 import json
 
@@ -16,19 +16,19 @@ from sim_policy import SCEN
 
 ROWS = [("mc_mid", "Comorbidity, ventilation", "Mid (0.35, 0.5)"),
         ("mc_high", "Comorbidity, ventilation", "High (0.7, 1.0)"),
-        ("het_high", "Nonlinear pre-t0 patternsᵃ", "High (0.7, 1.0)"),
-        ("lin_high", "Linear pre-t0 summariesᵃ", "High (0.7, 1.0)"),
+        ("het_high", r"Nonlinear pre-$t_0$ patternsᵃ", "High (0.7, 1.0)"),
+        ("lin_high", r"Linear pre-$t_0$ summariesᵃ", "High (0.7, 1.0)"),
         ("mc_lowtime", "Comorbidity, ventilation", "High (0.7, 1.0)"),
-        ("het_lowtime", "Nonlinear pre-t0 patternsᵃ", "High (0.7, 1.0)")]
+        ("het_lowtime", r"Nonlinear pre-$t_0$ patternsᵃ", "High (0.7, 1.0)")]
 DRAWS = 10
-WIDTHS = (14, 16, 14, 8, 10, 12, 15, 11)      # relative column widths (pandoc reads the dashes)
-REAL = ("55.4", "4.1", "23.6", "35/16/22/22/5")         # MIMIC-IV cohort, as reported in Results
+WIDTHS = (14, 25, 13, 6, 9, 11, 13, 9)      # relative column widths (pandoc reads the dashes)
+REAL = ("55.3", "4.1", "23.6", "35/16/22/22/5")         # MIMIC-IV cohort (start before 48 h, as in the scenarios; Supplementary Table 5)
 
 
 def main():
     meta = json.loads(META.read_text())
     runs = SIM / "evalbench_runs"
-    out = ["| Scenario | Pathogen type depends on | Confounding | m | Treated ≤ 48 h, % | "
+    out = ["| Scenario | Pathogen type depends on | Confounding | $m$ | Treated ≤ 48 h, % | "
            "Death ≤ 48 h / 30 days, % | Class A/B/C/D/E, % | Gain of forced start, pp |",
            "|" + "|".join("-" * w for w in WIDTHS) + "|"]
     for scen, path, conf in ROWS:

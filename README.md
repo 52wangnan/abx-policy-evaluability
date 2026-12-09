@@ -72,7 +72,9 @@ python make_table1.py                                    # Table 1 (printed as M
 python make_fig1.py                                      # Fig. 1 (schematic)
 python make_figures.py                                   # Figs 2-6 and the plotted summaries (CSV)
 python make_supp_tables.py                               # Supplementary Tables 1-4
-python make_supp_tables2.py                              # Supplementary Tables 5-7
+python make_supp_table_cohort.py                         # Supplementary Table 5 (cohort characteristics, aggregate)
+python make_supp_tables2.py                              # Supplementary Tables 6-8
+python make_graphical_abstract.py                        # graphical abstract
 ```
 
 The runners in steps 3 and 4 write one file per task (scenario × draw × sample size, or split) and skip finished

@@ -109,13 +109,13 @@ def main():
     # ---- c: policies -------------------------------------------------------------------------------------------
     panel(ax, 1, 59, "c", "Ten policies")
     family(ax, 2, 35.5, 85, 18.5, "replace", "Replace the clinician", "decide when to start and which class",
-           [("t4_ice", "T4-style regime chosen at t0"), ("fqi_lin, fqi_deep", "fitted Q iteration"),
+           [("t4_ice", r"T4-style regime chosen at $t_0$"), ("fqi_lin, fqi_deep", "fitted Q iteration"),
             ("fqi_cql, fqi_bcq", "conservative (CQL-, BCQ-style)")])
     family(ax, 2, 18.5, 85, 15.5, "class", "Class at the clinician's start", "keep the clinician's timing,"
            " choose the class",
            [("natpol_q, natpol_bcq", "learned class recommendation"), ("best_single", "one class for everyone")])
     family(ax, 2, 1.5, 85, 15.5, "early", "Early-start rules", "start class A early",
-           [("deadline_6h_A", "class A at 6 h if not yet treated"), ("forced_s0_A", "class A for all at t0 (reference)")])
+           [("deadline_6h_A", "class A at 6 h if not yet treated"), ("forced_s0_A", r"class A for all at $t_0$ (reference)")])
 
     # ---- d: evaluation methods ---------------------------------------------------------------------------------
     panel(ax, 92, 59, "d", "Fourteen evaluation methods, scored against the truth")
