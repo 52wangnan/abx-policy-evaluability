@@ -87,6 +87,24 @@ Thread counts change floating-point results slightly. The benchmark runners set 
 `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=8`; with other settings, estimates that use large importance weights can
 differ in the third decimal.
 
+## Names in the paper and in the code
+
+The code, command-line options and result files use short identifiers; the paper uses readable names
+(`timing/labels.py` holds the mapping).
+
+| Paper | Code | | Paper | Code |
+|---|---|---|---|---|
+| Comorbidity-mid | `mc_mid` | | T4-ICE | `t4_ice` |
+| Comorbidity-high | `mc_high` | | FQI-linear | `fqi_lin` |
+| Nonlinear-high | `het_high` | | FQI-deep | `fqi_deep` |
+| Linear-high | `lin_high` | | FQI-CQL | `fqi_cql` |
+| Comorbidity-realistic | `mc_lowtime` | | FQI-BCQ | `fqi_bcq` |
+| Nonlinear-realistic | `het_lowtime` | | Class-Q | `natpol_q` |
+| | | | Class-BCQ | `natpol_bcq` |
+| | | | Class-single | `best_single` |
+| | | | Deadline-6h | `deadline_6h_A` |
+| | | | Forced-start | `forced_s0_A` |
+
 ## Layout
 
 - `mimic/`: database build and shared helpers (`safe.py`: paths, connection, small-cell suppression, sanitized

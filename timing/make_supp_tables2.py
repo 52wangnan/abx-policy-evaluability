@@ -16,6 +16,7 @@ import pandas as pd
 
 sys.argv = sys.argv[:1]
 import make_figures as mf
+from labels import lab
 
 OUT = Path(os.environ.get("PAPER_DIR", Path(__file__).resolve().parents[2] / "论文_可评估性")) / "supplementary_tables_bench.md"
 EST = ["CONC", "CONC_ADJ", "IS", "WIS", "PDWIS", "FQE_lin", "FQE_hgb", "FQE_deep", "DR_lin", "DR_hgb", "DR_deep",
@@ -69,7 +70,7 @@ def t5(b):
             h = g[g.policy == p]
             q = lambda c, f="{:,.0f}": (f"{f.format(h[c].median())} ({f.format(h[c].quantile(.25))}–"   # noqa: E731
                                         f"{f.format(h[c].quantile(.75))})")
-            rows.append([p, GLAB[mf.GRP[p]], f"{h.true_gain.mean():+.1f} ({h.true_gain.min():+.1f} to "
+            rows.append([lab(p), GLAB[mf.GRP[p]], f"{h.true_gain.mean():+.1f} ({h.true_gain.min():+.1f} to "
                          f"{h.true_gain.max():+.1f})", f"{100 * (h.true_gain > 0).mean():.0f}", q("ess"),
                          q("agree_pct", "{:.0f}"),
                          f"{h.wmean.median():.2f} ({h.wmean.min():.2f}–{h.wmean.max():.2f})"])
@@ -108,7 +109,7 @@ def t6(b):
                     rk = mf.ranking(h)
                     rho = f"{rk.spearman.mean():.2f}" if len(rk) else "–"
                 rows.append([LAB[e]] + cells + [rmse, rho])
-            L += [f"**{sc}, n = {n:,}**", ""]
+            L += [f"**{lab(sc)}, n = {n:,}**", ""]
             L += table(["Method"] + [f"{GLAB[k]}: cov / false / missed" for k in GRPS] + ["RMSE, pp", "Spearman"],
                        rows) + [""]
     return L
@@ -140,7 +141,7 @@ def t7():
                 row.append(f"{v} ({int((lo > 0).sum())}/{int((hi < 0).sum())})")
             rows.append(row)
         L += [f"**{title}**", ""]
-        L += table(["Method"] + pols, rows) + [""]
+        L += table(["Method"] + [lab(p) for p in pols], rows) + [""]
     return L
 
 
