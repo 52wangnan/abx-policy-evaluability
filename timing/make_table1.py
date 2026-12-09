@@ -13,6 +13,7 @@ import pandas as pd
 from semisynth_lowtime import META
 from semisynth_timing import SIM, K
 from sim_policy import SCEN
+from labels import SCEN_LABEL
 
 ROWS = [("mc_mid", "Comorbidity, ventilation", "Mid (0.35, 0.5)"),
         ("mc_high", "Comorbidity, ventilation", "High (0.7, 1.0)"),
@@ -21,7 +22,7 @@ ROWS = [("mc_mid", "Comorbidity, ventilation", "Mid (0.35, 0.5)"),
         ("mc_lowtime", "Comorbidity, ventilation", "High (0.7, 1.0)"),
         ("het_lowtime", r"Nonlinear pre-$t_0$ patternsᵃ", "High (0.7, 1.0)")]
 DRAWS = 10
-WIDTHS = (14, 25, 13, 6, 9, 11, 13, 9)      # relative column widths (pandoc reads the dashes)
+WIDTHS = (18, 21, 13, 6, 9, 11, 13, 9)      # relative column widths (pandoc reads the dashes)
 REAL = ("55.3", "4.1", "23.6", "35/16/22/22/5")         # MIMIC-IV cohort (start before 48 h, as in the scenarios; Supplementary Table 5)
 
 
@@ -44,7 +45,7 @@ def main():
         b = b[b.estimator == "DR_lin"]
         gain = 100 * b[b.policy == "forced_s0_A"].true_gain.mean()
         m = f"{meta[scen]['m']:.3f}" if scen in meta else "1"
-        out.append(f"| {scen} | {path} | {conf.split()[0]} | {m} | {tr:.1f} | {d48:.1f} / {d30:.1f} | "
+        out.append(f"| {SCEN_LABEL[scen]} | {path} | {conf.split()[0]} | {m} | {tr:.1f} | {d48:.1f} / {d30:.1f} | "
                    f"{'/'.join(f'{v:.0f}' for v in sh)} | {gain:+.1f} |")
     out.append(f"| Real cohort | – | – | – | {REAL[0]} | {REAL[1]} / {REAL[2]} | {REAL[3]} | – |")
     print("\n".join(out))

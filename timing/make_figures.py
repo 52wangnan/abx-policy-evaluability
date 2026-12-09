@@ -23,6 +23,7 @@ import pandas as pd                                             # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
 from matplotlib.lines import Line2D                             # noqa: E402
 from matplotlib.patches import Rectangle                        # noqa: E402
+from labels import POL_LABEL, SCEN_LABEL, lab                  # noqa: E402  readable names for the paper
 
 HOME = Path(os.environ.get("MIMIC_WORK_DIR", Path.home() / "mimic")) / "derived" / "timing"
 SIM = HOME / "semisynth"
@@ -94,7 +95,7 @@ def panel(ax, letter, x=-0.02, y=1.0, fig=None):
 def policy_axis(ax, labels=True):
     ax.set_ylim(YPOL[-1] + 0.6, YPOL[0] - 0.6)
     ax.set_yticks(YPOL)
-    ax.set_yticklabels(POL if labels else [])
+    ax.set_yticklabels([POL_LABEL[p] for p in POL] if labels else [])
     ax.spines["left"].set_visible(False)
 
 
@@ -180,7 +181,8 @@ def fig2(b):
     axa.tick_params(axis="y", pad=10)
     fam_marker_labels(axa, -0.022)
     axa.set_xticks(xs)
-    axa.set_xticklabels(SCEN, rotation=30, ha="left", rotation_mode="anchor")
+    axa.set_xticklabels([SCEN_LABEL[s].replace("-", "-\n", 1) for s in SCEN], rotation=30, ha="left",
+                        rotation_mode="anchor", linespacing=1.0)      # two lines: long names would reach panel b
     axa.xaxis.tick_top()
     axa.tick_params(axis="x", length=0, pad=2)
     axa.spines["bottom"].set_visible(False)
@@ -250,12 +252,13 @@ def fig3(b):
                     alpha=0.85, zorder=2)
     # selective direct labels at the cluster centroids
     c = h[h.policy.isin(["fqi_cql", "fqi_bcq"]) & ~h.lowtime][["true_gain", "est_gain"]].mean()
-    axa.annotate("Withholding\n(fqi_cql, fqi_bcq)", xy=(c.true_gain, c.est_gain), xytext=(c.true_gain - 1.0, c.est_gain + 9),
+    axa.annotate("Withholding\n(" + lab("fqi_cql", "fqi_bcq") + ")", xy=(c.true_gain, c.est_gain),
+                 xytext=(c.true_gain - 1.0, c.est_gain + 9),
                  fontsize=6, color=TXT1, ha="center", va="center",
                  arrowprops=dict(arrowstyle="-", color=TXT2, lw=0.5, shrinkA=1, shrinkB=3))
-    for pol, ytxt in (("deadline_6h_A", -14.0), ("forced_s0_A", -26.0)):   # leader to the mc_* cluster near x = 2
+    for pol, ytxt in (("deadline_6h_A", -14.0), ("forced_s0_A", -26.0)):  # leader to the Comorbidity cluster
         hp = h[(h.policy == pol) & h.scenario.isin(["mc_mid", "mc_high"])]
-        axa.annotate(pol, xy=(hp.true_gain.min() - 0.3, hp.est_gain.median()), xytext=(-2.0, ytxt), fontsize=6,
+        axa.annotate(lab(pol), xy=(hp.true_gain.min() - 0.3, hp.est_gain.median()), xytext=(-2.0, ytxt), fontsize=6,
                      color=TXT1, ha="right", va="center",
                      arrowprops=dict(arrowstyle="-", color=TXT2, lw=0.5, shrinkA=1, shrinkB=1))
     axa.set_xlim(*lim_x)
@@ -449,14 +452,16 @@ def fig5(b):
         axb.plot([pts[1][0]], [pts[1][1]], marker=FAM_MK[f], ms=4.2, mfc=SURF, mec=FAM_COL[f], mew=0.9, ls="none",
                  zorder=3)
     orig = {x["policy"]: x for x in rows if x["scenarios"] == "original"}
-    for text, pols, dx, fy, ha in (("Withholding\n(fqi_cql, fqi_bcq)", ["fqi_cql", "fqi_bcq"], 0.0, 0.62, "center"),
+    withhold = "Withholding\n(" + lab("fqi_cql", "fqi_bcq") + ")"
+    for text, pols, dx, fy, ha in ((withhold, ["fqi_cql", "fqi_bcq"], 0.0, 0.62, "center"),
                                    ("Class at start", ["natpol_q", "natpol_bcq", "best_single"], 0.9, 1.0, "left"),
-                                   ("t4_ice, fqi_lin", ["t4_ice", "fqi_lin"], 0.0, 0.70, "center"),
-                                   ("deadline_6h_A,\nforced_s0_A", ["deadline_6h_A", "forced_s0_A"], 0.6, 2.05, "center")):
+                                   (lab("t4_ice", "fqi_lin"), ["t4_ice", "fqi_lin"], -0.6, 0.70, "center"),
+                                   (lab("deadline_6h_A", "forced_s0_A", sep=",\n"),
+                                    ["deadline_6h_A", "forced_s0_A"], -0.2, 2.05, "center")):
         x = np.mean([orig[p]["true_gain_mean_pp"] for p in pols]) + dx
         y = np.exp(np.mean([np.log(orig[p]["ess_median"]) for p in pols])) * fy
         axb.text(x, y, text, fontsize=6, ha=ha, va="center", color=TXT1, linespacing=1.0)
-    axb.annotate("fqi_deep", xy=(orig["fqi_deep"]["true_gain_mean_pp"], orig["fqi_deep"]["ess_median"] * 1.06),
+    axb.annotate(lab("fqi_deep"), xy=(orig["fqi_deep"]["true_gain_mean_pp"], orig["fqi_deep"]["ess_median"] * 1.06),
                  xytext=(5.4, 75), fontsize=6, ha="center", va="center", color=TXT1,
                  arrowprops=dict(arrowstyle="-", color=TXT2, lw=0.5, shrinkA=1, shrinkB=2))
     axb.axvline(0, color=AXIS, lw=0.6, zorder=0)

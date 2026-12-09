@@ -13,13 +13,14 @@ import pandas as pd
 
 import run_supp as rs
 from semisynth_timing import SIM
+from labels import lab as plab                                  # readable policy names for the paper
 
 HOME = SIM.parent
 OUT = Path(os.environ.get("PAPER_DIR", Path(__file__).resolve().parents[2] / "论文_可评估性")) / "supplementary_tables.md"
 KINDS = ("lin", "hgb", "deep")
 KLAB = {"lin": "Linear", "hgb": "Gradient-boosted", "deep": "Recurrent (deep)"}
-GLAB = {"replace": "Replace-the-clinician", "class": "Class-at-start", "deadline": "Deadline (6 h)",
-        "forced": r"Forced start ($t_0$)"}
+GLAB = {"replace": "Replace-the-clinician", "class": "Class-at-start", "deadline": "Deadline-6h",
+        "forced": "Forced-start"}
 WLAB = {"": "none", "_trunc": r"$\sqrt{m}$ × mean", "_cap100": "cap 100"}
 BLOCKS = [("Original scenarios, n = 9,126 (40 replicates)", lambda x: (x.n == rs.NFULL) & x.scenario.isin(rs.ORIG)),
           ("Realistic-timing scenarios, n = 9,126 (20 replicates)", lambda x: (x.n == rs.NFULL) & x.scenario.isin(rs.LOW)),
@@ -68,8 +69,9 @@ def t1(df, b):
     for label, sel in BLOCKS[:2]:
         L += [f"**{label}**", ""]
         rows = []
-        for p, lab in [("fqi_deep", "fqi_deep (main, unconstrained)"), ("fqi_cql", r"fqi_cql (main, $\alpha = 0.5$)"),
-                       ("fqi_bcq", "fqi_bcq (main, threshold 0.3)")]:
+        for p, lab in [("fqi_deep", plab("fqi_deep") + " (main, unconstrained)"),
+                       ("fqi_cql", plab("fqi_cql") + r" (main, $\alpha = 0.5$)"),
+                       ("fqi_bcq", plab("fqi_bcq") + " (main, threshold 0.3)")]:
             r = df[sel(df) & (df.family == "std") & (df.policy == p) & (df.estimator == "DR_lin")]
             tg = 100 * b[sel(b) & (b.policy == p) & (b.estimator == "DR_lin")].true_gain
             rows.append([lab, f"{r.start48.mean():.2f}", f"{tg.mean():+.1f} ({tg.min():+.1f} to {tg.max():+.1f})",
@@ -148,7 +150,7 @@ def t3():
         a = real[(real.policy == p) & (real.estimator == "DR_hgb")]
         b = df[(df.policy == p) & (df.estimator == "DR_hgb_hgbbeh")]
         cell = lambda e: claims(allr[(allr.policy == p) & (allr.estimator == e)])        # noqa: E731
-        rows.append([p, f"{a.wmean.median():.2f} → {b.wmean.median():.2f}",
+        rows.append([plab(p), f"{a.wmean.median():.2f} → {b.wmean.median():.2f}",
                      f"{a.ess.median():,.0f} ({a.ess.min():,.0f}–{a.ess.max():,.0f}) → "
                      f"{b.ess.median():,.0f} ({b.ess.min():,.0f}–{b.ess.max():,.0f})",
                      cell("DR_hgb"), cell("DR_hgb_trunc"), cell("DR_hgb_cap100"), cell("DR_hgb_hgbbeh"),
