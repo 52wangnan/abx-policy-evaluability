@@ -19,14 +19,14 @@ OUT = Path(os.environ.get("PAPER_DIR", Path(__file__).resolve().parents[2] / "�
 KINDS = ("lin", "hgb", "deep")
 KLAB = {"lin": "Linear", "hgb": "Gradient-boosted", "deep": "Recurrent (deep)"}
 GLAB = {"replace": "Replace-the-clinician", "class": "Class-at-start", "deadline": "Deadline (6 h)",
-        "forced": "Forced start (t0)"}
-WLAB = {"": "none", "_trunc": "√m × mean", "_cap100": "cap 100"}
+        "forced": r"Forced start ($t_0$)"}
+WLAB = {"": "none", "_trunc": r"$\sqrt{m}$ × mean", "_cap100": "cap 100"}
 BLOCKS = [("Original scenarios, n = 9,126 (40 replicates)", lambda x: (x.n == rs.NFULL) & x.scenario.isin(rs.ORIG)),
           ("Realistic-timing scenarios, n = 9,126 (20 replicates)", lambda x: (x.n == rs.NFULL) & x.scenario.isin(rs.LOW)),
           ("Original scenarios, n = 3,000 (40 replicates)", lambda x: (x.n == rs.NSMALL) & x.scenario.isin(rs.ORIG))]
 S1_POL = [("bcq_0.1", "BCQ-style, threshold 0.1"), ("bcq_0.03", "BCQ-style, threshold 0.03"),
           ("bcq_0.01", "BCQ-style, threshold 0.01"), ("bcq_class", "BCQ-style, class only"),
-          ("cql_0.1", "CQL-style, α = 0.1"), ("cql_0.02", "CQL-style, α = 0.02")]
+          ("cql_0.1", r"CQL-style, $\alpha = 0.1$"), ("cql_0.02", r"CQL-style, $\alpha = 0.02$")]
 POLS = ["t4_ice", "fqi_lin", "fqi_deep", "fqi_cql", "fqi_bcq", "natpol_q", "natpol_bcq", "best_single",
         "deadline_6h_A", "forced_s0_A"]
 
@@ -68,7 +68,7 @@ def t1(df, b):
     for label, sel in BLOCKS[:2]:
         L += [f"**{label}**", ""]
         rows = []
-        for p, lab in [("fqi_deep", "fqi_deep (main, unconstrained)"), ("fqi_cql", "fqi_cql (main, α = 0.5)"),
+        for p, lab in [("fqi_deep", "fqi_deep (main, unconstrained)"), ("fqi_cql", r"fqi_cql (main, $\alpha = 0.5$)"),
                        ("fqi_bcq", "fqi_bcq (main, threshold 0.3)")]:
             r = df[sel(df) & (df.family == "std") & (df.policy == p) & (df.estimator == "DR_lin")]
             tg = 100 * b[sel(b) & (b.policy == p) & (b.estimator == "DR_lin")].true_gain
@@ -89,8 +89,8 @@ def t1(df, b):
 
 def t2(std):
     L = ["## Supplementary Table 2 | Doubly robust estimation with truncated weights (S2)", "",
-         "Per-decision DR with cumulative weights untruncated, truncated at √m times their mean at each step "
-         "(m, evaluation patients) or capped at 100, by outcome model. Cells: coverage / false-benefit rate / "
+         "Per-decision DR with cumulative weights untruncated, truncated at $\\sqrt{m}$ times their mean at each step "
+         "($m$, evaluation patients) or capped at 100, by outcome model. Cells: coverage / false-benefit rate / "
          "missed-gain rate (%), then root-mean-squared error of the estimated gain (pp).", ""]
     for label, sel in BLOCKS:
         g = std[sel(std)]
@@ -153,8 +153,8 @@ def t3():
                      f"{b.ess.median():,.0f} ({b.ess.min():,.0f}–{b.ess.max():,.0f})",
                      cell("DR_hgb"), cell("DR_hgb_trunc"), cell("DR_hgb_cap100"), cell("DR_hgb_hgbbeh"),
                      cell("DR_hgb_hgbbeh_trunc"), cell("IS"), cell("IS_hgbbeh")])
-    L += table(["Policy", "Mean weight, logistic → HGB", "ESS, logistic → HGB", "DR", "DR, √m × mean", "DR, cap 100",
-                "DR, HGB behaviour", "DR, HGB behaviour, √m × mean", "IS", "IS, HGB behaviour"], rows) + [""]
+    L += table(["Policy", "Mean weight, logistic → HGB", "ESS, logistic → HGB", "DR", r"DR, $\sqrt{m}$ × mean", "DR, cap 100",
+                "DR, HGB behaviour", r"DR, HGB behaviour, $\sqrt{m}$ × mean", "IS", "IS, HGB behaviour"], rows) + [""]
     return L
 
 
