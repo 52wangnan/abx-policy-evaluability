@@ -69,11 +69,11 @@ python run_supp_real.py
 
 # 5. Figures and tables
 python make_table1.py                                    # Table 1 (printed as Markdown)
-python make_fig1.py                                      # Fig. 1 (schematic)
+python make_fig1_eswa.py                                 # Fig. 1 (schematic; uses make_fig1.py)
 python make_figures.py                                   # Figs 2-6 and the plotted summaries (CSV)
-python make_supp_tables.py                               # Supplementary Tables 1-4
-python make_supp_table_cohort.py                         # Supplementary Table 5 (cohort characteristics, aggregate)
-python make_supp_tables2.py                              # Supplementary Tables 6-8
+python make_supp_tables.py                               # Supplementary Tables 5-8 (labelled 1-4 in the output)
+python make_supp_table_cohort.py                         # Supplementary Table 1 (cohort characteristics, aggregate; labelled 5)
+python make_supp_tables2.py                              # Supplementary Tables 2-4 (labelled 6-8)
 python make_graphical_abstract.py                        # graphical abstract
 ```
 
