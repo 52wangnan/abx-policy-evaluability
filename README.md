@@ -1,7 +1,7 @@
 # Known-truth benchmark for evaluating AI antibiotic policies from ICU health records
 
-Code for the manuscript *Evaluating AI antibiotic policies for sepsis from health records against a known ground
-truth* by Nan Wang, Kuankuan Sun (School of Economics and Management, Dalian University of Technology) and Bo Zhang
+Code for the manuscript *Can retrospective evaluation certify AI antibiotic policies for sepsis? A known-truth
+benchmark on real intensive care trajectories* by Nan Wang, Kuankuan Sun (School of Economics and Management, Dalian University of Technology) and Bo Zhang
 (School of Management, Zhengzhou University), currently under review. Citation details will be added on publication.
 
 The code:
